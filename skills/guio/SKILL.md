@@ -5,10 +5,12 @@ description: Recepta R4 de Memòria salada. Construeix el guió de selecció (pa
 
 # R4 · Guió de selecció
 
-Recepta: `receptes/04_guio_seleccio.md` (format de l'esborrany). Regles: `format/MEMORIA_SALADA.md` (§2 estructura, §3 discurs, §5 muntatge).
+> **Rutes del plugin.** El plugin és a `${CLAUDE_PLUGIN_ROOT}`. Cada ordre de Bash comença amb `source "${CLAUDE_PLUGIN_ROOT}/tools/env.sh"`, que defineix `$VEA_PLUGIN` (el codi), `$VEA_PY` (el Python), `$VEA_WORK` (la carpeta de treball, la que té `projectes/`) i `$VEA_SSD` (el disc del material). Les ordres s'executen des de la carpeta de treball, i `projectes/<cap>` és relatiu a ella.
+
+Recepta: `${CLAUDE_PLUGIN_ROOT}/receptes/04_guio_seleccio.md` (format de l'esborrany). Regles: `${CLAUDE_PLUGIN_ROOT}/format/MEMORIA_SALADA.md` (§2 estructura, §3 discurs, §5 muntatge).
 
 ## Abans de començar
-Llegeix sencers: la bíblia, `02_entrevista/index_tematic.md`, `02_entrevista/entrevista_paragrafs.md` i `03_recursos/cataleg_recursos.tsv`. Si no hi ha `01_inventari/sincronia.tsv`, executa `tools/scripts/sincronia.py`. Si no hi ha `01_inventari/moviment.json`, executa `tools/scripts/moviment.py --inventari --cap projectes/<cap>` en segon pla (uns minuts): sense això l'script no pot evitar els plans moguts. Per als scripts, `source tools/env.sh` i `"$VEA_PY" -I`.
+Llegeix sencers: la bíblia, `02_entrevista/index_tematic.md`, `02_entrevista/entrevista_paragrafs.md` i `03_recursos/cataleg_recursos.tsv`. Si no hi ha `01_inventari/sincronia.tsv`, executa `"$VEA_PLUGIN"/tools/scripts/sincronia.py`. Si no hi ha `01_inventari/moviment.json`, executa `"$VEA_PLUGIN"/tools/scripts/moviment.py --inventari --cap projectes/<cap>` en segon pla (uns minuts): sense això l'script no pot evitar els plans moguts. Per als scripts, `source "${CLAUDE_PLUGIN_ROOT}/tools/env.sh"` i `"$VEA_PY" -I`.
 
 ## Criteri editorial (el que fa que surti un capítol de Memòria salada)
 
@@ -43,7 +45,7 @@ Llegeix sencers: la bíblia, `02_entrevista/index_tematic.md`, `02_entrevista/en
 
 ## Iterar
 1. Escriu `04_guio/guio_esborrany.tsv` (format a la recepta).
-2. Executa `"$VEA_PY" -I tools/scripts/guio.py --cap projectes/<cap>` i llegeix les comprovacions.
+2. Executa `"$VEA_PY" -I "$VEA_PLUGIN"/tools/scripts/guio.py --cap projectes/<cap>` i llegeix les comprovacions.
 3. Corregeix l'esborrany fins que tot surti en ✔. Si un ✘ es manté per una raó editorial, explica-la a `guio.md` a l'usuari.
 4. ✋ **Presenta el guió a l'usuari:** la durada, els blocs amb la primera frase de cadascun, què s'ha deixat fora (sobretot les anècdotes i les frases sensibles) i els dubtes. No passis a R6 sense la seva aprovació.
 
@@ -61,7 +63,7 @@ Prova a cegues amb un subagent (33 fragments, 4:48 de veu, 5:17 en total):
 - comença i acaba amb **les mateixes frases** que el muntatge real;
 - el **76 %** de la veu triada també la va fer servir l'editor, amb la mateixa distribució pels trams de l'entrevista (tots dos se salten els minuts 15–20 i 25–30);
 - el **88 %** dels inserts són dels mateixos clips que va fer servir l'editor, i un 29 % del mateix moment exacte.
-Eina: `tools/scripts/valida_guio.py`.
+Eina: `"$VEA_PLUGIN"/tools/scripts/valida_guio.py`.
 
 ## Regles
 - No inventis text: tot el que diu la veu surt de la transcripció.

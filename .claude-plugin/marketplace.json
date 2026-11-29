@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "gurugu",
+  "description": "Eines de la productora gurugú",
+  "owner": { "name": "uh-joan" },
+  "plugins": [
+    {
+      "name": "memoria-salada",
+      "source": "./",
+      "description": "Primer muntatge de capítols de Memòria salada a DaVinci Resolve"
+    }
+  ]
+}

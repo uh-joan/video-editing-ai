@@ -2,12 +2,12 @@
 
 **Objectiu:** saber què hi ha a cada pla de recurs, i en quin segon, per poder triar inserts que il·lustrin literalment el que diu la veu (regla 2 de la bíblia, §5).
 
-**Skill:** `/cataleg` · **Script:** `tools/scripts/fulls_cataleg.py` · **Temps:** ~1 min de fulls per a 28 clips + la catalogació amb visió
+**Skill:** `/cataleg` · **Script:** `"$VEA_PLUGIN"/tools/scripts/fulls_cataleg.py` · **Temps:** ~1 min de fulls per a 28 clips + la catalogació amb visió
 
 ## Pas 1 · Fulls de contacte (script)
 ```bash
-source tools/env.sh
-"$VEA_PY" -I tools/scripts/fulls_cataleg.py --cap projectes/<cap>
+source "${CLAUDE_PLUGIN_ROOT}/tools/env.sh"
+"$VEA_PY" -I "$VEA_PLUGIN"/tools/scripts/fulls_cataleg.py --cap projectes/<cap>
 ```
 Per a cada clip que no és entrevista, fa un full de fins a 24 fotogrames, amb el segon dins el clip escrit a cada fotograma. Crea l'esquelet `03_recursos/cataleg_recursos.tsv`.
 
@@ -36,7 +36,7 @@ Els trams dolents també es llisten (amb el motiu), perquè el guió sàpiga qu�
 ## Validació (Rossegall, 29/11)
 Prova a cegues, feta per dos subagents seguint la skill: 92 trams en 28 clips. Comparats amb els 32 plans que l'editor va fer servir de veritat (llegits de la pista V3 del projecte original, només en lectura):
 - **30 (94 %) dins un tram útil**, 2 en part, 0 en trams dolents.
-- Eina: `tools/scripts/valida_cataleg.py <cataleg.tsv> <referencia_resolve_v3.tsv>`.
+- Eina: `"$VEA_PLUGIN"/tools/scripts/valida_cataleg.py <cataleg.tsv> <referencia_resolve_v3.tsv>`.
 
 ## Límits
 - Els fulls mostren 1 fotograma cada ≥2 s: una acció molt curta pot quedar entre dos fotogrames.

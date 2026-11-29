@@ -2,7 +2,7 @@
 
 **Objectiu:** tenir el grafisme de cada capítol fet per codi, idèntic a l'estil de la sèrie i amb la durada exacta del guió.
 
-**Script:** `tools/scripts/grafisme.py` · **Configuració:** `plantilles/grafisme.json` (calibrada)
+**Script:** `"$VEA_PLUGIN"/tools/scripts/grafisme.py` · **Configuració:** `estat/grafisme.json` (carpeta de treball; la base és `$VEA_PLUGIN/plantilles/grafisme.json`) (calibrada)
 
 ## Elements
 | Element | Com es fa | Pista | Foses (fotogrames) |
@@ -19,9 +19,9 @@ Tots es converteixen a **ProRes 4444 1920×1080 25p amb alfa**, amb les foses in
 ## Ordres
 ```bash
 # una sola vegada: calibrar contra els originals de Rossegall
-"$VEA_PY" -I tools/scripts/grafisme.py --calibra
+"$VEA_PY" -I "$VEA_PLUGIN"/tools/scripts/grafisme.py --calibra
 # per capítol
-"$VEA_PY" -I tools/scripts/grafisme.py --cap projectes/<cap> --titol "#Lo Rossegall" --nom "Nom Complet" --alies "#Àlies"
+"$VEA_PY" -I "$VEA_PLUGIN"/tools/scripts/grafisme.py --cap projectes/<cap> --titol "#Lo Rossegall" --nom "Nom Complet" --alies "#Àlies"
 ```
 Cada gràfic es desa també com a `<nom>_<hash>.mov`, i aquest és el que es munta. **Per què:** si es canvia un text i es reescriu el fitxer amb la mateixa ruta, Resolve fa servir la versió antiga que té a memòria i el render falla ("Failed to decode"). Va passar en canviar el rètol de Pepita 2. Després de canviar un gràfic, torna a muntar: es crea una timeline nova.
 

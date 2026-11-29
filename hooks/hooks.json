@@ -1,0 +1,17 @@
+{
+  "description": "Memòria salada: regles de treball i estat de l'entorn a l'inici de cada sessió",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/tools/hooks/inici.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

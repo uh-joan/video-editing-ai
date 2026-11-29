@@ -1,8 +1,29 @@
 # video_edit_AI · Guia d'ús
 
-> **Per a qui és aquest document.** Principalment per a la IA (Claude Code) que treballa en aquesta carpeta: li explica com fer servir les skills, les receptes i el codi, i com acompanyar un **usuari nou que comença de zero**, el **Dani**. També el pot llegir el Dani: està escrit perquè s'entengui sense saber programar.
+> **Per a qui és aquest document.** Principalment per a la IA (Claude Code) que fa servir el plugin `memoria-salada`: li explica com fer servir les skills, les receptes i el codi, i com acompanyar un **usuari nou que comença de zero**, el **Dani**. També el pot llegir el Dani: està escrit perquè s'entengui sense saber programar.
 >
-> Les regles que no es poden saltar són a `CLAUDE.md` (Claude Code el carrega sol a cada sessió).
+> Les regles que no es poden saltar són a `tools/regles.md`. El plugin les posa al context de Claude a cada sessió que s'obre en una carpeta de treball de la sèrie.
+
+---
+
+## 0. Instal·lar el plugin
+
+El sistema és un **plugin de Claude Code**: s'instal·la una vegada a cada ordinador i funciona des de qualsevol carpeta.
+
+1. **Instal·la'l** (en un terminal; o, dins Claude Code, les mateixes ordres començant per `/plugin`):
+   ```bash
+   claude plugin marketplace add uh-joan/video-editing-ai
+   ```
+   ```bash
+   claude plugin install memoria-salada@gurugu
+   ```
+2. **Configura'l:** dins Claude Code, `/plugin configure memoria-salada@gurugu`. Demana quatre coses: el **disc del material** (per defecte `/Volumes/Extreme SSD`), la carpeta de **música** i la de **fonts** de la sèrie (tenen llicència: no viatgen amb el plugin) i la carpeta del **servidor MCP de Resolve** (per defecte `~/mcp/davinci-resolve-mcp`).
+3. **Crea la carpeta de treball**, on aniran els capítols. Per defecte, `~/MemoriaSalada`. Obre-hi Claude Code i demana-li "prepara l'entorn" (skill `/memoria-salada:entorn`): crea `projectes/`, `estat/` i `luts/`, i instal·la el Python, ffmpeg i el model de transcripció (~2,8 GB; abans de baixar res et demana permís).
+4. A partir d'aquí, **obre sempre Claude Code a la carpeta de treball** (`~/MemoriaSalada`). Les skills es diuen `/memoria-salada:capitol`, `/memoria-salada:guio`, etc.
+
+Actualitzar: `claude plugin update memoria-salada@gurugu`. Les dades dels capítols i les eines instal·lades no es toquen.
+
+**Si desenvolupes el plugin** (canvis a les receptes o als scripts): treballa en aquest repositori i prova'l sense instal·lar-lo amb `claude --plugin-dir <ruta del repositori>` des de la carpeta de treball; `/reload-plugins` recarrega els canvis. `claude plugin validate .` en comprova l'estructura. Puja `version` a `.claude-plugin/plugin.json` a cada versió publicada.
 
 ---
 
@@ -18,18 +39,18 @@ El sistema s'ha creat i validat amb dos capítols:
 
 ## 2. Per a la IA: com començar una sessió
 
-1. Llegeix `CLAUDE.md` (regles) i aquest README.
+1. Les regles (`tools/regles.md`) ja les tens al context si la sessió és en una carpeta de treball. Llegeix aquest README.
 2. Esbrina què vol l'usuari:
 
 | L'usuari vol… | Què fas |
 |---|---|
 | **Aprendre** com funciona (primer dia) | Segueix la secció 3, "Primer dia amb el Dani" |
-| Fer un **capítol nou** | Secció 5, o directament la skill `/capitol` |
+| Fer un **capítol nou** | Secció 5, o directament la skill `/memoria-salada:capitol` |
 | **Reprendre** un capítol o aplicar **feedback** | Secció 6: comença per `projectes/<cap>/CAPITOL.md` |
-| Analitzar un **capítol acabat** de l'editor (per aprendre'n o comparar) | Skill `/referencia` |
-| Que alguna eina **no funciona** | Skill `/entorn` i secció 10 |
+| Analitzar un **capítol acabat** de l'editor (per aprendre'n o comparar) | Skill `/memoria-salada:referencia` |
+| Que alguna eina **no funciona** | Skill `/memoria-salada:entorn` i secció 10 |
 
-3. Abans de qualsevol recepta, executa la skill `/entorn` (o `tools/check_env.sh`). Si tot surt en verd, digues-ho en una línia i continua.
+3. Abans de qualsevol recepta, executa la skill `/memoria-salada:entorn`. Si tot surt en verd, digues-ho en una línia i continua.
 
 ---
 
@@ -38,7 +59,7 @@ El sistema s'ha creat i validat amb dos capítols:
 El Dani farà servir el sistema pel seu compte i n'anirà aprenent. Objectiu del primer dia: que entengui **què fa cada pas, on queden els resultats i on ha de decidir ell**. No cal que entengui el codi.
 
 **Com acompanyar-lo:**
-1. **Comprova l'entorn** (`/entorn`) i explica-li el resultat en llenguatge planer: "ffmpeg és l'eina que llegeix els vídeos; Whisper és el que transcriu; Resolve ha d'estar obert per muntar".
+1. **Comprova l'entorn** (`/memoria-salada:entorn`) i explica-li el resultat en llenguatge planer: "ffmpeg és l'eina que llegeix els vídeos; Whisper és el que transcriu; Resolve ha d'estar obert per muntar".
 2. **Ensenya-li el resultat abans que el procés.** Obre amb ell:
    - el màster de Pepita 2: `projectes/pepita2/08_render/Pepita2_master.mov`;
    - el guió que el va generar: `projectes/pepita2/04_guio/guio.md` (text de cada fragment, càmera i inserts);
@@ -48,7 +69,7 @@ El Dani farà servir el sistema pel seu compte i n'anirà aprenent. Objectiu del
 4. Explica-li **els dos moments en què decideix ell:**
    - **el guió** (quines frases i en quin ordre: és la decisió editorial);
    - **la revisió del muntatge** a Resolve (què canviaria). Cada cosa que digui es converteix en una millora de les eines (secció 6).
-5. Proposa-li fer **el seu primer capítol** amb material nou (secció 5), pas a pas, amb la skill `/capitol` i aturant-te a cada punt de control per explicar què ha passat.
+5. Proposa-li fer **el seu primer capítol** amb material nou (secció 5), pas a pas, amb la skill `/memoria-salada:capitol` i aturant-te a cada punt de control per explicar què ha passat.
 
 **Com parlar-li:** en català, frases curtes, sense jerga. Si fas servir un terme tècnic, explica'l la primera vegada (hi ha un glossari a la secció 11). Digues sempre on és el resultat (ruta del fitxer o nom del projecte i la timeline de Resolve) i què ha de mirar.
 
@@ -56,41 +77,57 @@ El Dani farà servir el sistema pel seu compte i n'anirà aprenent. Objectiu del
 
 ## 4. Mapa de carpetes
 
+Hi ha **tres llocs**. El plugin (el codi) no es toca mai a mà: es pot substituir a cada actualització.
+
+**1. El plugin** (aquest repositori; un cop instal·lat, una còpia a `~/.claude/plugins/cache/…`, que a les ordres és `$VEA_PLUGIN`):
 ```
-video_edit_AI/
+video-editing-ai/
+├── .claude-plugin/        ← plugin.json (nom, versió, configuració) i marketplace.json (el "mercat" gurugu)
+├── skills/                ← les skills: instruccions pas a pas que segueix la IA (una per recepta)
+├── hooks/hooks.json       ← a l'inici de cada sessió, posa les regles i l'estat de l'entorn al context
+├── .mcp.json              ← arrenca el servidor MCP de DaVinci Resolve
 ├── README.md              ← aquesta guia
-├── CLAUDE.md              ← regles per a la IA (es carrega sola)
+├── CLAUDE.md              ← notes per a qui desenvolupa el plugin
 ├── format/
 │   └── MEMORIA_SALADA.md  ← la "bíblia" de la sèrie: estructura, durades, pistes, color, so, grafisme, QC
 ├── receptes/              ← un document per pas (R0–R10): què fa, com, amb quines eines, com es va validar
-├── .claude/skills/        ← les skills: instruccions pas a pas que segueix la IA (una per recepta)
 ├── tools/
-│   ├── env.sh             ← "source tools/env.sh" a cada terminal: posa ffmpeg, Python i Resolve al lloc
+│   ├── regles.md          ← les regles que no es poden saltar
+│   ├── env.sh             ← "source …/tools/env.sh" a cada ordre: posa ffmpeg, Python i Resolve al lloc
 │   ├── check_env.sh       ← comprova que tot funciona (només lectura)
-│   ├── scripts/           ← el codi (Python): un script per feina
-│   ├── bin/               ← ffmpeg i ffprobe
-│   ├── venv/              ← el Python del projecte (Whisper, numpy…)
-│   └── models/            ← el model de transcripció (funciona sense internet)
-├── plantilles/            ← el que és comú a tots els capítols
-│   ├── fonts/             ← tipografies de la sèrie (Acumin Pro, American Typewriter)
-│   ├── musica/            ← la llibreria de música (12 pistes instrumentals)
-│   ├── luts/              ← el color après del grade de l'editor (també copiades a la carpeta de LUTs de Resolve)
+│   ├── installa.sh        ← instal·la el que falta (demana permís abans de baixar res)
+│   ├── hooks/inici.sh     ← el que executa el hook d'inici
+│   ├── resolve_mcp.sh     ← arrenca el servidor MCP de Resolve
+│   └── scripts/           ← el codi (Python): un script per feina; rutes.py diu on és cada cosa
+├── plantilles/            ← el que és comú a tots els capítols (només lectura)
+│   ├── luts/              ← el color après del grade de l'editor (installa.sh luts les copia a Resolve)
 │   ├── rossegall_png/, cortines_originals/  ← grafisme original (mosca, crèdits, cartela…)
 │   ├── grafisme.json      ← mides i posicions calibrades del títol i el rètol
-│   ├── musica_usada.json  ← quina música ha fet servir cada capítol (perquè no es repeteixi)
+│   ├── musica_usada.json  ← l'historial de música de la primera màquina (es copia a estat/ la primera vegada)
 │   └── CAPITOL_plantilla.md ← plantilla de la fitxa de capítol
+└── docs/
+    ├── PLA_RECEPTES.md    ← el pla original i les decisions de disseny
+    ├── PLA_PLUGIN.md      ← com s'ha convertit en plugin
+    └── INFORME_FINAL.md   ← l'informe de resultats i validacions
+```
+
+**2. La carpeta de treball** (per defecte `~/MemoriaSalada`; a les ordres, `$VEA_WORK`). Aquí és on obres Claude Code:
+```
+MemoriaSalada/
+├── .memoria-salada        ← marca que és una carpeta de treball de la sèrie
 ├── projectes/             ← UNA CARPETA PER CAPÍTOL (vegeu a sota)
 │   ├── pepita2/           ← capítol nou complet (l'exemple per aprendre)
 │   ├── rossegall_test/    ← reconstrucció de validació
 │   └── _arxiu/            ← inventari i fulls de contacte de l'arxiu compartit "Orígens"
+├── estat/                 ← el que la sèrie recorda entre capítols: musica_usada.json, grafisme.json…
+├── luts/                  ← LUTs apreses noves (si n'hi ha, tenen prioritat sobre les del plugin)
 ├── material/              ← còpia LOCAL opcional del material (normalment es llegeix del disc extern: secció 4b)
-│   └── rossegall/         ← entrevista/, recursos/, final/Rossegall.mov
-├── referencies/
-│   └── rossegall/         ← anàlisi a fons del capítol publicat (ANALISI_Rossegall.md, transcripcions, fulls)
-└── docs/
-    ├── PLA_RECEPTES.md    ← el pla original i les decisions de disseny
-    └── INFORME_FINAL.md   ← l'informe de resultats i validacions
+└── referencies/           ← anàlisis a fons de capítols publicats (p. ex. rossegall/ANALISI_Rossegall.md)
 ```
+
+**3. Les eines d'aquest ordinador** (`~/.claude/plugins/data/memoria-salada-…`; a les ordres, `$VEA_DATA`): `bin/` (ffmpeg, ffprobe), `venv/` (Python, Whisper), `models/` (el model de transcripció, funciona sense internet). Les instal·la `/memoria-salada:entorn`; es conserven quan s'actualitza el plugin.
+
+**Fora de tot:** les **fonts** i la **música** de la sèrie, que tenen llicència. El plugin en sap la ruta per la configuració.
 
 **Dins de cada capítol** (`projectes/<cap>/`), una carpeta per pas, numerada en ordre:
 
@@ -110,23 +147,20 @@ video_edit_AI/
 
 ## 4b. On és el material: disc dur extern (el cas habitual) o còpia local
 
-**El cas normal és treballar llegint el material directament d'un disc dur extern**, sense copiar-lo a l'ordinador. Els vídeos en 4K ocupen molt (Pepita: unes desenes de GB; Rossegall: 116 GB), i totes les eines llegeixen de qualsevol carpeta. Al disc no s'hi escriu mai: tot el que es genera va a `projectes/<cap>/`, dins l'ordinador.
+**El cas normal és treballar llegint el material directament d'un disc dur extern**, sense copiar-lo a l'ordinador. Els vídeos en 4K ocupen molt (Pepita: unes desenes de GB; Rossegall: 116 GB), i totes les eines llegeixen de qualsevol carpeta. Al disc no s'hi escriu mai: tot el que es genera va a `projectes/<cap>/`, a la carpeta de treball.
 
 | Opció | Quan | Com |
 |---|---|---|
 | **Disc extern** (recomanada) | Gairebé sempre | Connecta el disc i passa les seves carpetes a `nou_capitol.py --material` i a l'inventari |
-| **Còpia local** a `material/<cap>/` | Si cal treballar sense el disc o el disc és lent | Copia (no moguis) les carpetes a `material/<cap>/entrevista/` i `material/<cap>/recursos/`, i fes servir aquestes rutes |
+| **Còpia local** a `material/<cap>/` | Si cal treballar sense el disc o el disc és lent | Copia (no moguis) les carpetes a `material/<cap>/entrevista/` (a la carpeta de treball) i `material/<cap>/recursos/`, i fes servir aquestes rutes |
 
 **Com treballar amb un disc extern:**
 1. **Connecta el disc** abans de començar. A macOS apareix a `/Volumes/<nom del disc>/`. Per veure quins discos hi ha connectats: `ls /Volumes`.
-2. **Digues-li a l'eina quin és el disc**, si no és el de sempre. Per defecte és **Extreme SSD**. Per fer-ne servir un altre, escriu-ne la ruta a `tools/disc.local` (una sola línia, només per a aquesta màquina):
-   ```bash
-   echo "/Volumes/NomDelDisc" > tools/disc.local
-   ```
-   Si l'hi poses, `tools/check_env.sh` mira aquest disc; si no està connectat, avisa i diu quins discos hi ha. Les rutes del material no depenen d'això: es passen sempre senceres. L'únic que és al disc de sempre és l'arxiu compartit `Origens/`.
+2. **Digues-li a l'eina quin és el disc**, si no és el de sempre. Per defecte és **Extreme SSD**. Per fer-ne servir un altre, canvia'l a la configuració del plugin: `/plugin configure memoria-salada@gurugu`, camp "Disc del material".
+   `check_env.sh` mira aquest disc; si no està connectat, avisa i diu quins discos hi ha. Les rutes del material no depenen d'això: es passen sempre senceres. L'únic que és al disc de sempre és l'arxiu compartit `Origens/`.
 3. **Indica les carpetes del capítol** amb la ruta sencera i **entre cometes**. Els noms de disc i de carpeta sovint tenen espais (p. ex. `"/Volumes/Extreme SSD/Pepita /"`, amb un espai al final).
    ```bash
-   "$VEA_PY" -I tools/scripts/nou_capitol.py --nom agusti2 --material "/Volumes/Extreme SSD/Agusti" "/Volumes/Extreme SSD/Recursos Agusti"
+   "$VEA_PY" -I "$VEA_PLUGIN"/tools/scripts/nou_capitol.py --nom agusti2 --material "/Volumes/Extreme SSD/Agusti" "/Volumes/Extreme SSD/Recursos Agusti"
    ```
    Si una carpeta no existeix (disc desconnectat o nom mal escrit), `nou_capitol.py` avisa.
 4. **El disc ha d'estar connectat** durant:
@@ -150,14 +184,14 @@ La còpia local de Rossegall és a `material/rossegall/`. Vegeu també `material
 
 ## 5. Fer un capítol nou, pas a pas
 
-La manera fàcil: **skill `/capitol`**, que encadena totes les altres. Aquest és el detall de què passa a cada pas. Totes les ordres s'executen des de l'arrel del projecte, després de `source tools/env.sh`.
+La manera fàcil: **skill `/memoria-salada:capitol`**, que encadena totes les altres. Aquest és el detall de què passa a cada pas. Totes les ordres s'executen des de la carpeta de treball, després de `source "$VEA_PLUGIN/tools/env.sh"`.
 
 ### Pas 0 · Preparar
-- Connecta el **disc extern** amb el material (secció 4b) i obre **DaVinci Resolve Studio** (cal per als passos 6–7). Executa `tools/check_env.sh`: ha de dir que el disc està connectat.
+- Connecta el **disc extern** amb el material (secció 4b) i obre **DaVinci Resolve Studio** (cal per als passos 6–7). Executa `/memoria-salada:entorn`: ha de dir que el disc està connectat.
 - Demana a l'usuari: **nom curt** del capítol (p. ex. `agusti2`), **carpetes de material al disc extern** (entrevista, recursos i, si n'hi ha, carpetes d'`Origens`; si no sap la ruta, mira-la amb ell amb `ls "/Volumes/<disc>"`), **títol** ("#Tema"), **nom complet** i **àlies** de l'entrevistat, i paraules de l'ofici (per ajudar la transcripció).
 - Crea les carpetes i la fitxa:
   ```bash
-  "$VEA_PY" -I tools/scripts/nou_capitol.py --nom agusti2 --persona "Nom Cognom" --alies "#àlies" --titol "#Tema" \
+  "$VEA_PY" -I "$VEA_PLUGIN"/tools/scripts/nou_capitol.py --nom agusti2 --persona "Nom Cognom" --alies "#àlies" --titol "#Tema" \
       --material "/Volumes/Extreme SSD/Agusti" "/Volumes/Extreme SSD/Recursos …"
   ```
 
@@ -165,15 +199,15 @@ La manera fàcil: **skill `/capitol`**, que encadena totes les altres. Aquest é
 
 | # | Pas | Skill | Què fa | Temps aprox. | Decideix l'usuari? |
 |---|---|---|---|---|---|
-| 1 | **Inventari** | `/inventari` | Llista cada clip (càmera, format, log o no), troba les dues càmeres de l'entrevista, tria la pista de veu i les sincronitza | 2–5 min | Revisar les alertes |
-| 2 | **Transcripció** | `/transcripcio` | Whisper transcriu l'entrevista (local, sense internet) i la IA en fa un índex per temes, amb les millors frases | 5–15 min | — |
-| 3 | **Catàleg** | `/cataleg` | Fulls de contacte de cada recurs; la IA els mira i apunta què s'hi veu, els trams útils i la qualitat | 10–20 min | — |
-| 3b | **Moviment de càmera** | (dins `/guio`) | Mesura on es mouen les càmeres (reenquadraments, cops, sacsejades) per no fer-ho servir | ~1/5 del temps de material, en segon pla | — |
-| 4 | **Guió** | `/guio` | La IA tria les frases i els inserts; `guio.py` ho ajusta a la paraula i ho comprova tot | 10–30 min | ✋ **Sí: aprova el guió** |
-| 5 | **Grafisme i àudio** | `/muntatge` | Títol i rètol amb la tipografia de la sèrie; veu tractada; música instrumental a mida | 2 min | Confirmar nom i títol |
-| 6 | **Muntatge a Resolve** | `/muntatge` | Crea el projecte, importa, munta les pistes, aplica el color | 2 min | — |
-| 7 | **Render i QC** | `/muntatge` | Màster, versió web i unes 16 comprovacions automàtiques | 3 min | — |
-| 8 | **Revisió visual** | `/muntatge` | La IA mira tot el màster en fulls de contacte | 5 min | ✋ **Sí: revisa a Resolve** |
+| 1 | **Inventari** | `/memoria-salada:inventari` | Llista cada clip (càmera, format, log o no), troba les dues càmeres de l'entrevista, tria la pista de veu i les sincronitza | 2–5 min | Revisar les alertes |
+| 2 | **Transcripció** | `/memoria-salada:transcripcio` | Whisper transcriu l'entrevista (local, sense internet) i la IA en fa un índex per temes, amb les millors frases | 5–15 min | — |
+| 3 | **Catàleg** | `/memoria-salada:cataleg` | Fulls de contacte de cada recurs; la IA els mira i apunta què s'hi veu, els trams útils i la qualitat | 10–20 min | — |
+| 3b | **Moviment de càmera** | (dins `/memoria-salada:guio`) | Mesura on es mouen les càmeres (reenquadraments, cops, sacsejades) per no fer-ho servir | ~1/5 del temps de material, en segon pla | — |
+| 4 | **Guió** | `/memoria-salada:guio` | La IA tria les frases i els inserts; `guio.py` ho ajusta a la paraula i ho comprova tot | 10–30 min | ✋ **Sí: aprova el guió** |
+| 5 | **Grafisme i àudio** | `/memoria-salada:muntatge` | Títol i rètol amb la tipografia de la sèrie; veu tractada; música instrumental a mida | 2 min | Confirmar nom i títol |
+| 6 | **Muntatge a Resolve** | `/memoria-salada:muntatge` | Crea el projecte, importa, munta les pistes, aplica el color | 2 min | — |
+| 7 | **Render i QC** | `/memoria-salada:muntatge` | Màster, versió web i unes 16 comprovacions automàtiques | 3 min | — |
+| 8 | **Revisió visual** | `/memoria-salada:muntatge` | La IA mira tot el màster en fulls de contacte | 5 min | ✋ **Sí: revisa a Resolve** |
 
 Cada pas deixa el resultat a la seva carpeta i **actualitza `CAPITOL.md`**. Les ordres exactes de cada pas són a la seva skill i a la seva recepta (`receptes/0X_….md`).
 
@@ -201,7 +235,7 @@ Cada pas deixa el resultat a la seva carpeta i **actualitza `CAPITOL.md`**. Les 
 
 ## 7. Les eines (scripts)
 
-Totes a `tools/scripts/`. Els de Python s'executen amb `"$VEA_PY" -I tools/scripts/<script>.py`; els que parlen amb Resolve, amb `PYTHONPATH="$RESOLVE_SCRIPT_API/Modules" "$RESOLVE_PY" tools/scripts/<script>.py`.
+Totes a `"$VEA_PLUGIN"/tools/scripts/`. Els de Python s'executen amb `"$VEA_PY" -I "$VEA_PLUGIN"/tools/scripts/<script>.py`; els que parlen amb Resolve, amb `PYTHONPATH="$RESOLVE_SCRIPT_API/Modules" "$RESOLVE_PY" "$VEA_PLUGIN"/tools/scripts/<script>.py`.
 
 | Script | Pas | Què fa |
 |---|---|---|
@@ -241,7 +275,7 @@ Llegeix també sempre els **avisos**.
 ## 8. DaVinci Resolve: què cal saber
 
 - Cal la versió **Studio** (la gratuïta no es deixa controlar des de fora), amb *Preferences › General › External scripting using* = **Local**, i ha d'estar **oberta**.
-- **Projectes existents = només lectura** (regla 1 de `CLAUDE.md`). Els projectes que ha creat aquesta eina: "Rossegall_AI", "Pepita 2" i "_AI_proves" (proves; es pot esborrar si l'usuari ho demana).
+- **Projectes existents = només lectura** (regla 1 de `tools/regles.md`). Els projectes que ha creat aquesta eina: "Rossegall_AI", "Pepita 2" i "_AI_proves" (proves; es pot esborrar si l'usuari ho demana).
 - Cada muntatge nou és una **timeline nova** dins el mateix projecte ("Muntatge v1", "v2"…). La bona és la que diu la fitxa del capítol.
 - **El que l'API de Resolve no deixa fer** (límit de Blackmagic, no de la llicència):
   - retallar o moure un clip ja col·locat: per canviar el muntatge, es torna a muntar;
@@ -270,20 +304,19 @@ Llegeix també sempre els **avisos**.
 
 ## 10. Màquina nova o eines que fallen
 
-**Si vens del repositori de GitHub** (`github.com/uh-joan/video-editing-ai`, que és públic): només hi ha el sistema. Per motius de llicència i de privacitat, s'hi ha deixat fora tot això (vegeu `.gitignore`), que cal posar a mà:
-- **Fonts:** `plantilles/fonts/` (Acumin Pro i `AmericanTypewriter.ttc`). Venen de `Memòria Salada/01_Typos/`; vegeu `plantilles/fonts/README.md`.
-- **Música:** les 12 pistes de la llibreria de la sèrie, a `plantilles/musica/`. Venen de `Memòria Salada/06_Musica/`.
-- **LUT oficial de Panasonic:** "V-Log to V-709", a `plantilles/luts/VEA_lumix_vlog.cube`. Es descarrega de la web de Panasonic LUMIX.
-- **Entorn local:** `tools/bin`, `tools/venv` i `tools/models`. Es reconstrueix amb `receptes/00_entorn.md`.
-- **Capítols i referències:** `projectes/`, `referencies/` i `material/`. Tenen transcripcions d'entrevistes, que són dades personals, i vídeos. Es copien d'una màquina a l'altra a part, mai a GitHub.
+**Màquina nova:** segueix la secció 0. El repositori de GitHub (`github.com/uh-joan/video-editing-ai`, que és públic) només té el sistema. Per motius de llicència i de privacitat, s'hi ha deixat fora tot això (vegeu `.gitignore`), que cal posar a mà:
+- **Fonts:** Acumin Pro i `AmericanTypewriter.ttc`. Venen de `Memòria Salada/01_Typos/`; vegeu `plantilles/fonts/README.md`. Indica'n la carpeta a la configuració del plugin.
+- **Música:** les 12 pistes de la llibreria de la sèrie. Venen de `Memòria Salada/06_Musica/`. Indica'n la carpeta a la configuració del plugin.
+- **LUT oficial de Panasonic:** "V-Log to V-709", a la carpeta de LUTs de Resolve (`Panasonic/V-Log to V-709.cube`). Es descarrega de la web de Panasonic LUMIX. Només cal per aprendre un look nou (`aprendre_look.py`).
+- **Capítols i referències:** `projectes/`, `referencies/` i `material/`, a la carpeta de treball. Tenen transcripcions d'entrevistes, que són dades personals, i vídeos. Es copien d'una màquina a l'altra a part, mai a GitHub.
 
-- `tools/check_env.sh` diu què falta i com arreglar-ho (verd, groc i vermell). La recepta `receptes/00_entorn.md` explica com reconstruir l'entorn des de zero: ffmpeg, Python amb `uv`, Whisper i el model.
-- **Tot el necessari és dins la carpeta**, menys cinc coses que depenen de la màquina:
+- `/memoria-salada:entorn` (o `tools/check_env.sh`) diu què falta i com arreglar-ho (verd, groc i vermell). `tools/installa.sh` ho instal·la; la recepta `receptes/00_entorn.md` ho explica.
+- Coses que depenen de la màquina i que el plugin no instal·la:
   - DaVinci Resolve Studio;
-  - el servidor MCP de Resolve a `~/mcp/davinci-resolve-mcp`: el seu Python (`$RESOLVE_PY`) és el que parla amb Resolve;
-  - la còpia de les LUTs a la carpeta de LUTs de Resolve;
-  - les fonts de la sèrie instal·lades, per si l'editor les vol fer servir a Resolve: són a `plantilles/fonts`;
-  - el disc extern amb el material (secció 4b); si té un altre nom, escriu-lo a `tools/disc.local`.
+  - el servidor MCP de Resolve (per defecte `~/mcp/davinci-resolve-mcp`): el seu Python (`$RESOLVE_PY`) és el que parla amb Resolve, i el plugin l'arrenca amb `tools/resolve_mcp.sh`;
+  - les fonts de la sèrie instal·lades, per si l'editor les vol fer servir a Resolve;
+  - el disc extern amb el material (secció 4b).
+- **Instal·lació antiga** (eines dins el repositori, a `tools/venv` i `tools/bin`): `env.sh` les continua fent servir mentre no n'hi hagi a `$VEA_DATA`.
 - Recordatori: abans de descarregar res, demana permís (regla 4).
 
 ---
@@ -309,6 +342,6 @@ Llegeix també sempre els **avisos**.
 ## 12. On aprofundir
 - Format de la sèrie: `format/MEMORIA_SALADA.md`.
 - Cada pas: `receptes/00_entorn.md` … `receptes/10_analisi_referencia.md`.
-- Instruccions exactes que segueix la IA: `.claude/skills/<nom>/SKILL.md`.
+- Instruccions exactes que segueix la IA: `skills/<nom>/SKILL.md`.
 - Com es va construir i validar tot: `docs/PLA_RECEPTES.md` i `docs/INFORME_FINAL.md`.
 - Un exemple sencer: `projectes/pepita2/` (comença per `CAPITOL.md`).

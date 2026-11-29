@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "davinci-resolve": {
+      "command": "bash",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/tools/resolve_mcp.sh", "${user_config.resolve_mcp}"]
+    }
+  }
+}

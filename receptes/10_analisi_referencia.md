@@ -15,7 +15,7 @@
 | 1 | Metadades del màster | `ffprobe -show_format -show_streams` |
 | 2 | Talls i fulls de contacte a 1 fps | `ffmpeg -vf "select='gt(scene,0.25)',showinfo"` i `fps=1,scale=320:-1,drawtext=…,tile=6x5` (vegeu `referencies/rossegall/ANALISI_Rossegall.md`) |
 | 3 | Sonoritat, true peak, estèreo i espectrograma | `ebur128=peak=true`, `astats` sobre L−R, `showspectrumpic` |
-| 4 | Lectura del projecte (posicions, trams de font, zooms, nodes) | `tools/scripts/llegeix_resolve.py --projecte "<Nom>" --out referencia_items.tsv` |
+| 4 | Lectura del projecte (posicions, trams de font, zooms, nodes) | `"$VEA_PLUGIN"/tools/scripts/llegeix_resolve.py --projecte "<Nom>" --out referencia_items.tsv` |
 | 5 | Transcripció del final i de l'entrevista, i alineació frase a frase | `transcriu.py` (×2) → `alinea.py final.json entrevista.json alineacio.json` → `informe.py <dir> <sortida>` (selecció, marques ►, descarts) |
 | 6 | Aprendre el look | `aprendre_look.py --render <final> --items referencia_items.tsv --entrevista <clipA>,<clipB>` |
 | 7 | Reconciliar les lectures perceptiva i estructural, i actualitzar la bíblia | Claude (vegeu la skill) |

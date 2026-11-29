@@ -15,10 +15,10 @@ import argparse, json, os, re, subprocess, sys
 from pathlib import Path
 import numpy as np
 
-ROOT = Path(os.environ.get("VEA_ROOT", Path(__file__).resolve().parents[2]))
-# Llibreria de música de la sèrie: còpia dins el projecte (plantilles/musica); si no hi és, la carpeta original de la sèrie
-LLIB = Path(__file__).resolve().parents[2] / "plantilles/musica"
-if not LLIB.exists(): LLIB = Path.home() / "Desktop/Tot/Memòria Salada/06_Musica"
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import rutes  # noqa: E402
+# Llibreria de música de la sèrie (amb llicència): ve de la configuració del plugin ($VEA_MUSICA)
+LLIB = rutes.MUSICA
 SR = 48000
 
 
@@ -75,7 +75,7 @@ def instrumental(llib):
         n = sum(len(s["text"].split()) for s in bons)
         res[f.name] = dict(paraules_fiables=n, instrumental=n < 20, mostra=" / ".join(s["text"].strip() for s in bons[:3])[:120])
         print(f"{'✔' if n < 20 else '✘'} {f.name}: {n} paraules fiables {res[f.name]['mostra']}")
-    (ROOT / "plantilles/musica_instrumental.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
+    rutes.estat("musica_instrumental.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
 
 
 def musica(cap, pista=None):
@@ -83,8 +83,8 @@ def musica(cap, pista=None):
     T = max(e["rec_out"] for e in g["events"])
     veus = sorted((e["rec_in"], e["rec_out"]) for e in g["events"] if e["tipus"] == "veu")
     if not pista:
-        info = json.loads((ROOT / "plantilles/musica_instrumental.json").read_text())
-        usades = json.loads((ROOT / "plantilles/musica_usada.json").read_text()) if (ROOT / "plantilles/musica_usada.json").exists() else {}
+        info = json.loads(rutes.estat("musica_instrumental.json").read_text())
+        usades = json.loads(rutes.estat("musica_usada.json").read_text()) if rutes.estat("musica_usada.json").exists() else {}
         cand = [k for k, v in info.items() if v["instrumental"] and k not in usades.values()]
         pista = str(LLIB / sorted(cand)[0])
     x = read(pista); xf = int(4 * SR)
@@ -108,8 +108,8 @@ def musica(cap, pista=None):
     l = lufs(tmp, solo); g_db = -18.0 - l    # la música sola a l'obert al mateix nivell que la veu
     sh(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(tmp), "-af", f"volume={g_db:.2f}dB,alimiter=limit=0.75:level=false", "-c:a", "pcm_s24le", str(out / "musica.wav")])
     tmp.unlink()
-    usades = json.loads((ROOT / "plantilles/musica_usada.json").read_text()) if (ROOT / "plantilles/musica_usada.json").exists() else {}
-    usades[cap.name] = Path(pista).name; (ROOT / "plantilles/musica_usada.json").write_text(json.dumps(usades, indent=1, ensure_ascii=False))
+    usades = json.loads(rutes.estat("musica_usada.json").read_text()) if rutes.estat("musica_usada.json").exists() else {}
+    usades[cap.name] = Path(pista).name; rutes.estat("musica_usada.json").write_text(json.dumps(usades, indent=1, ensure_ascii=False))
     print(f"musica.wav: {Path(pista).name} · {T:.1f} s · obert {l:.1f} → -18 LUFS · llit {llit} dB sota la veu")
 
 

@@ -24,8 +24,10 @@ from pathlib import Path
 VIDEO = {".mov", ".mp4", ".mxf", ".m4v", ".avi", ".mts"}
 IMATGE = {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".psd"}
 AUDIO = {".wav", ".aif", ".aiff", ".mp3", ".m4a", ".flac"}
-ROOT = Path(os.environ.get("VEA_ROOT", Path(__file__).resolve().parents[2]))
-FONT = ROOT / "plantilles/fonts/Acumin Pro/AcuminPro-Regular.otf"
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import rutes  # noqa: E402
+ROOT = rutes.PLUGIN
+FONT = rutes.FONTS / "Acumin Pro/AcuminPro-Regular.otf"
 
 
 def sh(cmd):

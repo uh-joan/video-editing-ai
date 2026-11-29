@@ -14,8 +14,10 @@ import argparse, json, os, subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-ROOT = Path(os.environ.get("VEA_ROOT", Path(__file__).resolve().parents[2]))
-FONT = ROOT / "plantilles/fonts/Acumin Pro/AcuminPro-Regular.otf"
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import rutes  # noqa: E402
+ROOT = rutes.PLUGIN
+FONT = rutes.FONTS / "Acumin Pro/AcuminPro-Regular.otf"
 COLS = ["clip", "carpeta", "durada_s", "camera", "fps", "in_s", "out_s", "escala", "accio", "lloc", "moment",
         "moviment_camera", "qualitat", "temes", "frase_ideal", "notes"]
 

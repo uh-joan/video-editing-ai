@@ -1,7 +1,7 @@
 """R7 · Aprèn el grade d'un capítol de referència i el converteix en LUTs .cube (una per grup de càmera).
 
 Ús:
-  "$VEA_PY" -I tools/scripts/aprendre_look.py --render <final.mov> --items <referencia_items.tsv> --out plantilles/luts [--n 40]
+  "$VEA_PY" -I tools/scripts/aprendre_look.py --render <final.mov> --items <referencia_items.tsv> --out "$VEA_WORK/luts" [--n 40]
 
 referencia_items.tsv: lectura (només lectura) del projecte original: pista, clip, fitxer, tl_in_s, tl_out_s, src_in_s,
 src_out_s, zoom, pan, tilt. Per a cada grup de càmera agafa fotogrames on aquell clip és el que es veu a dalt, sense

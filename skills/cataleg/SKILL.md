@@ -5,12 +5,14 @@ description: Recepta R3 de Memòria salada. Fa fulls de contacte dels plans de r
 
 # R3 · Catàleg visual dels recursos
 
-Recepta completa: `receptes/03_recursos_cataleg.md` (hi ha la definició de cada columna i el vocabulari de temes).
+> **Rutes del plugin.** El plugin és a `${CLAUDE_PLUGIN_ROOT}`. Cada ordre de Bash comença amb `source "${CLAUDE_PLUGIN_ROOT}/tools/env.sh"`, que defineix `$VEA_PLUGIN` (el codi), `$VEA_PY` (el Python), `$VEA_WORK` (la carpeta de treball, la que té `projectes/`) i `$VEA_SSD` (el disc del material). Les ordres s'executen des de la carpeta de treball, i `projectes/<cap>` és relatiu a ella.
+
+Recepta completa: `${CLAUDE_PLUGIN_ROOT}/receptes/03_recursos_cataleg.md` (hi ha la definició de cada columna i el vocabulari de temes).
 
 ## Pas 1 · Fulls
 ```bash
-source tools/env.sh
-"$VEA_PY" -I tools/scripts/fulls_cataleg.py --cap projectes/<cap>
+source "${CLAUDE_PLUGIN_ROOT}/tools/env.sh"
+"$VEA_PY" -I "$VEA_PLUGIN"/tools/scripts/fulls_cataleg.py --cap projectes/<cap>
 ```
 Crea `03_recursos/fulls/<clip>.jpg` i l'esquelet `03_recursos/cataleg_recursos.tsv`.
 
@@ -35,7 +37,7 @@ Format: TSV amb exactament les columnes de l'esquelet, sense tabuladors dins del
 ## Regles
 - Descriu només el que es veu. No inventis noms de persones ni de llocs que no es puguin saber.
 - No obris els vídeos sencers: n'hi ha prou amb els fulls.
-- Per a qualsevol script, fes servir `$VEA_PY` (de `source tools/env.sh`): el `python3` del sistema no funciona en aquest Mac.
+- Per a qualsevol script, fes servir `$VEA_PY` (de `source "${CLAUDE_PLUGIN_ROOT}/tools/env.sh"`): el `python3` del sistema no funciona en aquest Mac.
 
 ## Validació (Rossegall, 29/11)
-Dels 32 plans que va fer servir l'editor, el catàleg a cegues en tenia 30 (94 %) dins un tram útil i 2 en part. Cap no queia en un tram dolent. Validació: `tools/scripts/valida_cataleg.py`.
+Dels 32 plans que va fer servir l'editor, el catàleg a cegues en tenia 30 (94 %) dins un tram útil i 2 en part. Cap no queia en un tram dolent. Validació: `"$VEA_PLUGIN"/tools/scripts/valida_cataleg.py`.

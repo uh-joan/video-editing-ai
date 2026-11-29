@@ -2,16 +2,16 @@
 
 **Objectiu:** convertir la selecció aprovada (R4) en un projecte de Resolve amb la timeline muntada, a punt perquè l'editor la remati.
 
-**Skill:** `/muntatge` · **Script:** `tools/scripts/munta_resolve.py` · **Temps:** ~5 s (sense contar la càrrega del material)
+**Skill:** `/muntatge` · **Script:** `"$VEA_PLUGIN"/tools/scripts/munta_resolve.py` · **Temps:** ~5 s (sense contar la càrrega del material)
 
 ## Requisits
-- DaVinci Resolve **Studio** obert, amb *External scripting* = Local (comprovació: `tools/check_env.sh`).
+- DaVinci Resolve **Studio** obert, amb *External scripting* = Local (comprovació: `"${CLAUDE_PLUGIN_ROOT}/tools/check_env.sh"`).
 - Fets: R4 (`04_guio/guio.json`), R7 (LUTs a `plantilles/luts` i a `…/DaVinci Resolve/LUT/VEA/`), R8 (`05_grafisme/`), R9a (`06_audio/veu.wav`, `musica.wav`).
 
 ## Ordre
 ```bash
-source tools/env.sh
-PYTHONPATH="$RESOLVE_SCRIPT_API/Modules" "$RESOLVE_PY" tools/scripts/munta_resolve.py --cap projectes/<cap> --projecte "<Nom>_AI"
+source "${CLAUDE_PLUGIN_ROOT}/tools/env.sh"
+PYTHONPATH="$RESOLVE_SCRIPT_API/Modules" "$RESOLVE_PY" "$VEA_PLUGIN"/tools/scripts/munta_resolve.py --cap projectes/<cap> --projecte "<Nom>_AI"
 # per a un nom sense _AI (p. ex. "Pepita 2"), afegeix --nou-permes; només funciona si el projecte no existeix o l'ha creat l'eina
 ```
 

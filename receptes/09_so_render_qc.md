@@ -1,22 +1,22 @@
 # R9 · So, render i control de qualitat
 
-**Scripts:** `tools/scripts/audio.py` (abans de muntar) · `tools/scripts/render_qc.py` (després) · `tools/scripts/compara_render.py` (validació opcional contra una referència)
+**Scripts:** `"$VEA_PLUGIN"/tools/scripts/audio.py` (abans de muntar) · `"$VEA_PLUGIN"/tools/scripts/render_qc.py` (després) · `"$VEA_PLUGIN"/tools/scripts/compara_render.py` (validació opcional contra una referència)
 
 ## R9a · Àudio (abans de muntar)
 ```bash
-"$VEA_PY" -I tools/scripts/audio.py veu    --cap projectes/<cap>
-"$VEA_PY" -I tools/scripts/audio.py musica --cap projectes/<cap> [--pista "<.wav>"]
-"$VEA_PY" -I tools/scripts/audio.py instrumental      # un cop: quines pistes de la llibreria no tenen veu
+"$VEA_PY" -I "$VEA_PLUGIN"/tools/scripts/audio.py veu    --cap projectes/<cap>
+"$VEA_PY" -I "$VEA_PLUGIN"/tools/scripts/audio.py musica --cap projectes/<cap> [--pista "<.wav>"]
+"$VEA_PY" -I "$VEA_PLUGIN"/tools/scripts/audio.py instrumental      # un cop: quines pistes de la llibreria no tenen veu
 ```
 - **Veu (`veu.wav`):** la pista recomanada pel inventari, **sencera** (així els temps del guió hi valen), amb filtre de greus a 80 Hz, compressió 3:1, guany perquè els fragments triats quedin a −18 LUFS i limitador a −2,5 dBFS.
-- **Música (`musica.wav`):** una pista instrumental de la llibreria (tria automàtica: la primera instrumental que no s'hagi fet servir en un altre capítol; registre a `plantilles/musica_usada.json`).
+- **Música (`musica.wav`):** una pista instrumental de la llibreria (tria automàtica: la primera instrumental que no s'hagi fet servir en un altre capítol; registre a `estat/musica_usada.json` (carpeta de treball)).
   - Si és curta, s'allarga amb una fosa encreuada de 4 s; mai sonen dues passades alhora.
   - **Envolupant:** 0 dB sola, −22 dB de llit sota la veu (trams de veu separats menys de 3 s compten com un de sol), rampes d'1,5 s i fosa final de 32 fotogrames. L'obert queda a −18 LUFS.
 - **Llibreria (29/11):** les 12 pistes són instrumentals. Whisper "al·lucina" frases com "Thank you." sobre música, i per això només es compten els segments amb confiança alta.
 
 ## R9b · Render i QC (després de muntar)
 ```bash
-PYTHONPATH="$RESOLVE_SCRIPT_API/Modules" "$RESOLVE_PY" tools/scripts/render_qc.py --cap projectes/<cap> --projecte "<Nom>"
+PYTHONPATH="$RESOLVE_SCRIPT_API/Modules" "$RESOLVE_PY" "$VEA_PLUGIN"/tools/scripts/render_qc.py --cap projectes/<cap> --projecte "<Nom>"
 ```
 1. Desa el projecte i renderitza: **màster** QuickTime H.264 1080p25 ~20 Mb/s amb LPCM 24/48 (`08_render/<nom>_master.mov`).
 2. **Versió web** amb ffmpeg: H.264 (CRF 18) + AAC 320k, loudnorm a −14 LUFS / −1,5 dBTP (`_web.mp4`).

@@ -2,15 +2,15 @@
 
 **Objectiu:** saber exactament què hi ha abans de tocar res: quins clips, de quina càmera, en quin format, quines són les càmeres de l'entrevista, quina pista d'àudio és la bona i què pot donar problemes al muntatge.
 
-**Skill:** `/inventari` · **Script:** `tools/scripts/inventari.py` · **Temps:** ~4 min per a 116 GB (Rossegall)
+**Skill:** `/inventari` · **Script:** `"$VEA_PLUGIN"/tools/scripts/inventari.py` · **Temps:** ~4 min per a 116 GB (Rossegall)
 
 ## Entrada
 Les carpetes de material del capítol: l'entrevista, els recursos i, si cal, carpetes de l'arxiu *Orígens*.
 
 ## Ordre
 ```bash
-source tools/env.sh
-"$VEA_PY" -I tools/scripts/inventari.py --out projectes/<capitol>/01_inventari <carpeta1> <carpeta2> ...
+source "${CLAUDE_PLUGIN_ROOT}/tools/env.sh"
+"$VEA_PY" -I "$VEA_PLUGIN"/tools/scripts/inventari.py --out projectes/<capitol>/01_inventari <carpeta1> <carpeta2> ...
 ```
 
 ## Què fa
@@ -21,7 +21,7 @@ source tools/env.sh
 5. **Genera alertes** de les incompatibilitats amb el format: fps diferents de 25, dron a 1080p (no admet zoom), imatges de mida estranya, fitxers a l'Escriptori, veu amb pics saturats.
 6. **Tires de 8 fotogrames clau** per clip, per fer-se una idea ràpida.
 
-7. **Moviment de càmera** (`tools/scripts/moviment.py --inventari`, després del catàleg R3): trams on es mouen les càmeres de l'entrevista i els recursos → `moviment.json`. El fa servir R4.
+7. **Moviment de càmera** (`"$VEA_PLUGIN"/tools/scripts/moviment.py --inventari`, després del catàleg R3): trams on es mouen les càmeres de l'entrevista i els recursos → `moviment.json`. El fa servir R4.
 
 ## Sortides (`01_inventari/`)
 | Fitxer | Contingut |

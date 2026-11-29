@@ -5,15 +5,17 @@ description: Recepta R2 de Memòria salada. Transcriu l'entrevista amb Whisper l
 
 # R2 · Transcripció i índex temàtic de l'entrevista
 
-Recepta completa: `receptes/02_entrevista_transcripcio.md`. Regles: `format/MEMORIA_SALADA.md` (§2 estructura, §3 discurs).
+> **Rutes del plugin.** El plugin és a `${CLAUDE_PLUGIN_ROOT}`. Cada ordre de Bash comença amb `source "${CLAUDE_PLUGIN_ROOT}/tools/env.sh"`, que defineix `$VEA_PLUGIN` (el codi), `$VEA_PY` (el Python), `$VEA_WORK` (la carpeta de treball, la que té `projectes/`) i `$VEA_SSD` (el disc del material). Les ordres s'executen des de la carpeta de treball, i `projectes/<cap>` és relatiu a ella.
+
+Recepta completa: `${CLAUDE_PLUGIN_ROOT}/receptes/02_entrevista_transcripcio.md`. Regles: `${CLAUDE_PLUGIN_ROOT}/format/MEMORIA_SALADA.md` (§2 estructura, §3 discurs).
 
 ## Pas 1 · Transcriure
 1. Mira `projectes/<cap>/01_inventari/audio_pistes.tsv`: el clip amb `recomanada = SÍ` és el que es transcriu.
 2. Prepara un `--prompt` amb el vocabulari del capítol: el nom i l'àlies de l'entrevistat, els termes de l'ofici i els llocs. Pregunta'ls a l'usuari si no els saps.
 3. Executa-ho en segon pla (triga ~5 min per a 30 min d'entrevista):
    ```bash
-   source tools/env.sh
-   "$VEA_PY" -I tools/scripts/transcriu.py <ruta del clip> --out projectes/<cap>/02_entrevista --prompt "<vocabulari>"
+   source "${CLAUDE_PLUGIN_ROOT}/tools/env.sh"
+   "$VEA_PY" -I "$VEA_PLUGIN"/tools/scripts/transcriu.py <ruta del clip> --out projectes/<cap>/02_entrevista --prompt "<vocabulari>"
    ```
 
 ## Pas 2 · Índex temàtic
@@ -28,7 +30,7 @@ Llegeix `02_entrevista/entrevista_paragrafs.md` sencer i escriu `02_entrevista/i
 7. **Anècdotes:** timecode d'inici i fi, durada i un resum. Marca "per a una altra peça" les que són llargues (>60 s) i autònomes.
 8. **Descartables segons la bíblia:** autopresentació (el rètol ja ho diu), actualitat i política del sector, digressions, temes massa personals, amb el motiu.
 9. **Correccions de transcripció:** paraules mal transcrites que es repeteixen ("Muniaio" → *mon iaio*).
-10. **Temes per als inserts:** els temes del vocabulari comú de R3 (`receptes/03_recursos_cataleg.md`) que surten a cada bloc, per creuar-los amb el catàleg.
+10. **Temes per als inserts:** els temes del vocabulari comú de R3 (`${CLAUDE_PLUGIN_ROOT}/receptes/03_recursos_cataleg.md`) que surten a cada bloc, per creuar-los amb el catàleg.
 
 ## Criteris (aclariments de la primera prova)
 - **Mida dels blocs:** cada bloc és un **tema concret de 20–90 s**. Una entrevista de 30 min en dona uns 20–30. Les categories grans de la bíblia (ofici, comunitat-memòria, tècnica-avui, reflexió) van a la columna "bloc de la bíblia".
@@ -47,7 +49,7 @@ Llegeix `02_entrevista/entrevista_paragrafs.md` sencer i escriu `02_entrevista/i
 ## Regles
 - No resumeixis amb paraules teves dins les frases: les frases candidates es copien literalment.
 - Sigues exhaustiu en els timecodes: el guió (R4) en dependrà.
-- Per a qualsevol script, fes servir `$VEA_PY` (de `source tools/env.sh`): el `python3` del sistema no funciona en aquest Mac.
+- Per a qualsevol script, fes servir `$VEA_PY` (de `source "${CLAUDE_PLUGIN_ROOT}/tools/env.sh"`): el `python3` del sistema no funciona en aquest Mac.
 
 ## Validació (Rossegall, 29/11)
 A la prova a cegues, el 97 % de la veu que va fer servir l'editor sortia de blocs `alt`, i les 5 millors frases-titular eren les que obren i tanquen els blocs del muntatge real.

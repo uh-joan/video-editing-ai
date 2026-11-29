@@ -2,7 +2,7 @@
 
 **Objectiu:** decidir **què diu** el capítol (quins fragments de l'entrevista, en quin ordre) i **què es veu** mentre ho diu (quina càmera, quins inserts), amb temps precisos al fotograma. El resultat el valida una persona abans de muntar res a Resolve.
 
-**Skill:** `/guio` · **Script:** `tools/scripts/guio.py` (+ `tools/scripts/sincronia.py`, complement de R1)
+**Skill:** `/guio` · **Script:** `"$VEA_PLUGIN"/tools/scripts/guio.py` (+ `"$VEA_PLUGIN"/tools/scripts/sincronia.py`, complement de R1)
 
 ## Entrades
 | De | Fitxer |
@@ -13,10 +13,10 @@
 | Format | `format/MEMORIA_SALADA.md` |
 
 ## Procés
-1. **Sincronia** (si no s'ha fet): `"$VEA_PY" -I tools/scripts/sincronia.py --cap projectes/<cap>`. Correlaciona l'àudio de les dues càmeres de l'entrevista. A Rossegall dona −0,01 s, coherent amb el projecte real.
-1b. **Moviment de càmera** (si no s'ha fet): `"$VEA_PY" -I tools/scripts/moviment.py --inventari --cap projectes/<cap>` (≈5× més ràpid que el temps real; llança-ho en segon pla). Mesura fotograma a fotograma les càmeres de l'entrevista i tots els recursos del catàleg i escriu `01_inventari/moviment.json` amb els trams on la càmera es mou (reenquadraments de l'operador, cops al trípode, sacsejades). Mesura 8 zones de la vora del quadre i en pren la mediana, perquè el moviment de la persona no compti. Llindars: entrevista > 2,5 px/fotograma (un trípode quiet fa ~0,2); recurs: tremolor > 6 px o > 60 px/fotograma (una panoràmica suau és vàlida).
+1. **Sincronia** (si no s'ha fet): `"$VEA_PY" -I "$VEA_PLUGIN"/tools/scripts/sincronia.py --cap projectes/<cap>`. Correlaciona l'àudio de les dues càmeres de l'entrevista. A Rossegall dona −0,01 s, coherent amb el projecte real.
+1b. **Moviment de càmera** (si no s'ha fet): `"$VEA_PY" -I "$VEA_PLUGIN"/tools/scripts/moviment.py --inventari --cap projectes/<cap>` (≈5× més ràpid que el temps real; llança-ho en segon pla). Mesura fotograma a fotograma les càmeres de l'entrevista i tots els recursos del catàleg i escriu `01_inventari/moviment.json` amb els trams on la càmera es mou (reenquadraments de l'operador, cops al trípode, sacsejades). Mesura 8 zones de la vora del quadre i en pren la mediana, perquè el moviment de la persona no compti. Llindars: entrevista > 2,5 px/fotograma (un trípode quiet fa ~0,2); recurs: tremolor > 6 px o > 60 px/fotograma (una panoràmica suau és vàlida).
 2. **Esborrany** (Claude, seguint la skill): `04_guio/guio_esborrany.tsv`, amb el format de sota.
-3. **Ajust i comprovació** (script): `"$VEA_PY" -I tools/scripts/guio.py --cap projectes/<cap>`
+3. **Ajust i comprovació** (script): `"$VEA_PY" -I "$VEA_PLUGIN"/tools/scripts/guio.py --cap projectes/<cap>`
    - ajusta cada fragment a les **paraules exactes** (temps de Whisper, arrodonit a fotograma, amb 0,10 s de marge a l'entrada i 0,25 s a la sortida);
    - encadena la veu després de l'obert (13 s), alterna les càmeres A i B i calcula on va cada insert;
    - situa el grafisme segons la bíblia (títol, rètol sobre el primer pla general, mosca, crèdits, cartela);

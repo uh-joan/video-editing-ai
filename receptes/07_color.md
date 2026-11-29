@@ -2,7 +2,7 @@
 
 **Objectiu:** que el material en log surti amb el look de la sèrie sense haver de graduar clip a clip. L'API de Resolve no deixa tocar els paràmetres dels nodes, però sí aplicar LUTs.
 
-**Script:** `tools/scripts/aprendre_look.py` (una sola vegada, o quan canviï el look de referència) · **Aplicació:** dins `munta_resolve.py`
+**Script:** `"$VEA_PLUGIN"/tools/scripts/aprendre_look.py` (una sola vegada, o quan canviï el look de referència) · **Aplicació:** dins `munta_resolve.py`
 
 ## Com aprèn
 1. Llegeix (només en lectura) el projecte de referència: el clip, el tram de font, la posició i el zoom de cada pla (`referencia_items.tsv`).
@@ -11,8 +11,8 @@
 4. Copia les LUTs a `/Library/Application Support/Blackmagic Design/DaVinci Resolve/LUT/VEA/` perquè `SetLUT` les trobi.
 
 ```bash
-"$VEA_PY" -I tools/scripts/aprendre_look.py --render material/rossegall/final/Rossegall.mov --items projectes/rossegall_test/referencia_items.tsv \
-   --out plantilles/luts --entrevista P1000649.MOV,P1016653.MOV
+"$VEA_PY" -I "$VEA_PLUGIN"/tools/scripts/aprendre_look.py --render material/rossegall/final/Rossegall.mov --items projectes/rossegall_test/referencia_items.tsv \
+   --out "$VEA_WORK/luts" --entrevista P1000649.MOV,P1016653.MOV
 ```
 
 ## Dos models (lliçó de Pepita 2)

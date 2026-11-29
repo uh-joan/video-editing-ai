@@ -4,7 +4,7 @@ vídeos ProRes 4444 amb alfa (1920×1080, 25p), amb les foses ja incloses i la d
 Ús:
   "$VEA_PY" -I tools/scripts/grafisme.py --calibra
       Ajusta mides i pesos de les fonts perquè "#Lo Rossegall" / "Miguel Ramon Rosales Cruelles" coincideixin amb els
-      PNG originals de Rossegall, i desa plantilles/grafisme.json (+ informe de semblança).
+      PNG originals de Rossegall, i desa estat/grafisme.json a la carpeta de treball (+ informe de semblança).
   "$VEA_PY" -I tools/scripts/grafisme.py --cap projectes/<cap> --titol "#Lo Rossegall" --nom "Miguel Ramon Rosales Cruelles" --alies "#Lo Pito"
       Llegeix 04_guio/guio.json (temps dels gràfics) i escriu 05_grafisme/*.png i *.mov.
 """
@@ -14,8 +14,10 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path(os.environ.get("VEA_ROOT", Path(__file__).resolve().parents[2]))
-PL = ROOT / "plantilles"; FONTS = PL / "fonts"
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import rutes  # noqa: E402
+ROOT = rutes.PLUGIN
+PL = rutes.PLANTILLES; FONTS = rutes.FONTS
 CIAN = (0xB9, 0xE0, 0xE2, 255)
 W4, H4 = 3840, 2160
 ACUMIN = {k: str(FONTS / "Acumin Pro" / f"AcuminPro-{k}.otf") for k in ("Light", "Regular", "Medium", "SemiBold", "Bold", "Thin", "ExtraLight")}
@@ -124,11 +126,11 @@ def calibra():
     pes2, s2, _ = min(best2, key=lambda b: abs(b[2] - o2))
     _, yH, _, _ = ink_bbox("#", font(ACUMIN[pes2], s2)); _, yA, _, _ = ink_bbox("#Lo Pito", font(ACUMIN[pes2], s2))
     cfg["nom"] = dict(pes1=pes, mida1=s, esquerra1=212, top_M=1767 - (yN - yM), pes2=pes2, mida2=s2, esquerra2=205, top_hash=1862 - (yA - yH))
-    (PL / "grafisme.json").write_text(json.dumps(cfg, indent=1, ensure_ascii=False, default=int))
+    rutes.estat("grafisme.json").write_text(json.dumps(cfg, indent=1, ensure_ascii=False, default=int))
     a = render_titol(cfg, "#Lo Rossegall"); b = render_nom(cfg, "Miguel Ramon Rosales Cruelles", "#Lo Pito")
     i1 = iou(a, Image.open(PL / "rossegall_png/lorossegall.png").crop((0, 0, W4, H4)))
     i2 = iou(b, Image.open(PL / "rossegall_png/Miguel.png"))
-    out = PL / "grafisme_calibracio"; out.mkdir(exist_ok=True)
+    out = rutes.ESTAT / "grafisme_calibracio"; out.mkdir(parents=True, exist_ok=True)
     for nm, im, ref in (("titol", a, "lorossegall.png"), ("nom", b, "Miguel.png")):
         r = Image.open(PL / "rossegall_png" / ref).crop((0, 0, W4, H4))
                 # vermell = original, cian = generat
@@ -153,7 +155,7 @@ def video(png_or_img, dur, out, fade_in=0, fade_out=0, opac=False):
 
 
 def capitol(cap, titol, nom, alies):
-    cfg = json.loads((PL / "grafisme.json").read_text())
+    cfg = json.loads(rutes.estat("grafisme.json").read_text())
     global TYPEW; TYPEW = (TYPEW[0], cfg["typewriter_index"])
     g = json.load(open(cap / "04_guio/guio.json"))
     ev = {e["tipus"]: e for e in g["events"] if e["tipus"].startswith("grafic")}

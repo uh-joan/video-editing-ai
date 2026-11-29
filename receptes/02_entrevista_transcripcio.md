@@ -2,7 +2,7 @@
 
 **Objectiu:** tenir tota l'entrevista per escrit amb timecodes i un índex dels temes, perquè el guió (R4) es pugui fer llegint en lloc de mirar 33 minuts de vídeo.
 
-**Skill:** `/transcripcio` · **Script:** `tools/scripts/transcriu.py` · **Temps:** ~4–5 min per a 33 min d'entrevista (Whisper large-v3-turbo amb MLX)
+**Skill:** `/transcripcio` · **Script:** `"$VEA_PLUGIN"/tools/scripts/transcriu.py` · **Temps:** ~4–5 min per a 33 min d'entrevista (Whisper large-v3-turbo amb MLX)
 
 ## Entrada
 - La càmera de l'entrevista que té la pista de veu bona (`01_inventari/audio_pistes.tsv`, columna `recomanada`).
@@ -10,8 +10,8 @@
 
 ## Pas 1 · Transcripció (script)
 ```bash
-source tools/env.sh
-"$VEA_PY" -I tools/scripts/transcriu.py <clip_entrevista> --out projectes/<cap>/02_entrevista \
+source "${CLAUDE_PLUGIN_ROOT}/tools/env.sh"
+"$VEA_PY" -I "$VEA_PLUGIN"/tools/scripts/transcriu.py <clip_entrevista> --out projectes/<cap>/02_entrevista \
   --prompt "<termes de l'ofici>. <Àlies>, <Nom complet>."
 ```
 Si no se li indica `--pista`, fa servir la pista recomanada per l'inventari.
