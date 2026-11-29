@@ -270,7 +270,7 @@ Llegeix també sempre els **avisos**.
 
 ## 10. Màquina nova o eines que fallen
 
-**Si vens del repositori de GitHub** (`github.com/uh-joan/vide-editing-ai`, que és públic): només hi ha el sistema. Per motius de llicència i de privacitat, s'hi ha deixat fora tot això (vegeu `.gitignore`), que cal posar a mà:
+**Si vens del repositori de GitHub** (`github.com/uh-joan/video-editing-ai`, que és públic): només hi ha el sistema. Per motius de llicència i de privacitat, s'hi ha deixat fora tot això (vegeu `.gitignore`), que cal posar a mà:
 - **Fonts:** `plantilles/fonts/` (Acumin Pro i `AmericanTypewriter.ttc`). Venen de `Memòria Salada/01_Typos/`; vegeu `plantilles/fonts/README.md`.
 - **Música:** les 12 pistes de la llibreria de la sèrie, a `plantilles/musica/`. Venen de `Memòria Salada/06_Musica/`.
 - **LUT oficial de Panasonic:** "V-Log to V-709", a `plantilles/luts/VEA_lumix_vlog.cube`. Es descarrega de la web de Panasonic LUMIX.
