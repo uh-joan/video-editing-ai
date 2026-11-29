@@ -1,0 +1,28 @@
+{
+ "typewriter_index": 2,
+ "titol": {
+  "pes1": "Light",
+  "mida1": 381,
+  "dreta": 3539,
+  "top_L": 944,
+  "guio": [
+   3429,
+   1387,
+   3538,
+   1397
+  ],
+  "mida2": 140,
+  "top2": 1437,
+  "max_amplada1": 2700
+ },
+ "nom": {
+  "pes1": "SemiBold",
+  "mida1": 80,
+  "esquerra1": 212,
+  "top_M": 1770,
+  "pes2": "Regular",
+  "mida2": 49,
+  "esquerra2": 205,
+  "top_hash": 1864
+ }
+}

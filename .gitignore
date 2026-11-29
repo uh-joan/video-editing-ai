@@ -1,0 +1,39 @@
+# ── Repositori PÚBLIC: només el sistema (receptes, skills, codi, format, plantilles pròpies). ──
+# Res de material, dades de capítols, música ni fonts amb llicència.
+
+# Sistema
+.DS_Store
+__pycache__/
+*.pyc
+
+# Entorn local (es reconstrueix: receptes/00_entorn.md)
+tools/venv/
+tools/gitenv/
+tools/models/
+tools/bin/
+tools/disc.local
+
+# Material en brut i referències (vídeos; transcripcions d'entrevistes = dades personals)
+material/
+referencies/
+
+# Capítols: transcripcions, guions, catàlegs, renders (dades personals i fitxers grans)
+projectes/
+
+# Amb llicència: no es poden redistribuir
+plantilles/musica/
+plantilles/fonts/*
+!plantilles/fonts/README.md
+plantilles/luts/VEA_lumix_vlog.cube
+
+# Grafisme amb el nom d'una persona entrevistada
+plantilles/rossegall_png/Miguel.png
+plantilles/grafisme_calibracio/
+
+# Fitxers grans per si de cas
+*.mov
+*.MOV
+*.mp4
+*.MP4
+*.wav
+*.WAV

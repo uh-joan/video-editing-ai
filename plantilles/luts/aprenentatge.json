@@ -1,0 +1,42 @@
+{
+ "lumix_entrevista": {
+  "model": "Panasonic V-709 + look simple",
+  "pixels": 395384,
+  "deltaE_test_mitjana": 3.36,
+  "deltaE_test_p90": 6.29,
+  "deltaE_sense_lut": 24.01,
+  "lut": "VEA_lumix_entrevista.cube"
+ },
+ "dji_4k": {
+  "model": "polinomi grau 3",
+  "pixels": 71888,
+  "deltaE_test_mitjana": 1.43,
+  "deltaE_test_p90": 2.64,
+  "deltaE_sense_lut": 5.68,
+  "lut": "VEA_dji_4k.cube"
+ },
+ "lumix_recursos": {
+  "model": "Panasonic V-709 + look simple",
+  "pixels": 503216,
+  "deltaE_test_mitjana": 5.92,
+  "deltaE_test_p90": 13.76,
+  "deltaE_sense_lut": 13.1,
+  "lut": "VEA_lumix_recursos.cube"
+ },
+ "dji_1080": {
+  "model": "polinomi grau 3",
+  "pixels": 17972,
+  "deltaE_test_mitjana": 0.56,
+  "deltaE_test_p90": 1.01,
+  "deltaE_sense_lut": 0.53,
+  "lut": "VEA_dji_1080.cube"
+ },
+ "lumix_general": {
+  "model": "Panasonic V-709 + look simple",
+  "pixels": 898600,
+  "deltaE_test_mitjana": 7.45,
+  "deltaE_test_p90": 15.04,
+  "deltaE_sense_lut": 17.65,
+  "lut": "VEA_lumix_general.cube"
+ }
+}
